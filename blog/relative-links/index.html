@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Following a relative link from a nested page | MatCrypt Technologies</title>
+  <meta name="description" content="Trace a project link through two directory levels and see why a leading slash can send visitors to the wrong place.">
+  <script src="../../js/preferences.js"></script>
+  <link rel="preload" href="../../assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/themes.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/navigation.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages.css">
+  <script defer src="../../js/navigation.js"></script>
+  <script defer src="../../js/share.js"></script>
+</head>
+<body id="top" class="portfolio">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Header: keep menus in sync across pages -->
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="../../"><span class="prompt" aria-hidden="true">&gt;_</span><span>MatCrypt <small>Technologies</small></span></a>
+      <details class="menu">
+        <summary aria-label="Main menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></summary>
+        <nav aria-label="Compact"><a href="../../">Home</a>
+          <a href="../../about/">About</a>
+          <a href="../../skills/">Skills</a>
+          <a href="../../projects/">Projects</a>
+          <a href="../../education/">Education</a>
+          <a href="../../experience/">Experience</a>
+          <a href="../../blog/" aria-current="true">Articles and Blogs</a>
+          <a href="../../matcrypt-technologies/">MatCrypt Technologies</a>
+          <a href="../../contact/">Contact</a>
+          <a href="../../cv/">CV</a>
+          <a href="../../search/">Search</a>
+          <button class="mode" data-mode hidden>Use full navigation</button>
+        </nav>
+      </details>
+      <nav class="wide" aria-label="Main"><a href="../../">Home</a>
+        <a href="../../about/">About</a>
+        <a href="../../skills/">Skills</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../education/">Education</a>
+        <a href="../../experience/">Experience</a>
+        <a href="../../blog/" aria-current="true">Articles and Blogs</a>
+        <details class="pop"><summary>MatCrypt Technologies <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="flyout"><a href="../../matcrypt-technologies/">Overview</a>
+            <a href="../../matcrypt-technologies/matcrypt/">MatCrypt</a>
+            <a href="../../matcrypt-technologies/prints-of-duty/">Prints of Duty</a>
+          </div>
+        </details><a href="../../contact/">Contact</a>
+      </nav>
+      <div class="controls">
+        <a class="icon-btn" aria-label="Search" href="../../search/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg></a>
+        <details class="pop theme" hidden>
+          <summary aria-label="Choose theme"><span class="night"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span><span class="day"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></span></summary>
+          <div class="flyout">
+            <button data-choice="dark">Dark</button>
+            <button data-choice="light">Light</button>
+            <button data-choice="system">System</button>
+          </div>
+        </details>
+        <details class="pop more">
+          <summary aria-label="More options"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1"/></svg></summary>
+          <div class="flyout">
+            <a href="../../cv/">CV</a><button class="mode" data-mode hidden>Use compact navigation</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="wrap article stack">
+      <header class="stack">
+        <p class="eyebrow">Development</p>
+        <h1>Following a relative link from a nested page</h1>
+        <p class="lead">Trace a project link through two directory levels and see why a leading slash can send visitors to the wrong place.</p>
+        <p class="meta">By MatCrypt Technologies · 2 min read<br>Published <time datetime="2026-12-17">17 December 2026</time> · Updated <time datetime="2026-12-17">17 December 2026</time></p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">URLs</span>
+        </div>
+      </header>
+      <!-- Article body -->
+      <p>A project page can open perfectly on a laptop and still send visitors to the wrong homepage after publication. The clue is often the first character in a link.</p>
+      <h2>Start at the current folder</h2>
+      <p>Imagine a website published under <code>/portfolio/</code>. A visitor has opened the MatVault project. The address path ends in <code>/portfolio/projects/matvault/</code>. The browser treats that last slash as the boundary of a folder.</p>
+      <pre tabindex="0"><code>portfolio/
+      index.html
+      projects/
+      index.html
+      matvault/
+      index.html
+      about/
+      index.html</code></pre>
+      <p>To visit About, leave the MatVault folder, leave Projects, and enter About. Each <code>../</code> moves up one level.</p>
+      <pre tabindex="0"><code>&lt;a href="../../about/"&gt;About&lt;/a&gt;</code></pre>
+      <p>This article also sits two folders below the site root. Follow <a href="../../about/">this About link</a> to see the same calculation in action.</p>
+      <h2>Compare three destinations</h2>
+      <ol>
+        <li><code>about/</code> looks for an About folder inside MatVault.</li>
+        <li><code>../../about/</code> reaches the site’s About page.</li>
+        <li><code>/about/</code> starts at the domain root and skips the portfolio folder entirely.</li>
+      </ol>
+      <p>When a local preview runs at the domain root, the last two links can appear to do the same thing. Serving the site under a folder makes the difference visible.</p>
+      <h2>Why an error page needs special care</h2>
+      <p>The visitor might request a missing address at any depth. A custom 404 document can be displayed at that failed address. Counting parent folders from there is unreliable. An explicit base pointing to the published site gives the error page a stable starting point.</p>
+      <h2>A quick check after moving a page</h2>
+      <p>Open the new address directly and refresh. Follow a link back home, then open a sibling project. If the content works but the styling disappears, check the path to the stylesheet as well. Resource links use the same directory rules.</p>
+      <!-- End article body -->
+      <div class="share stack">
+        <h2>Share this article</h2>
+        <div class="actions" hidden><a href="./" data-share="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="./" data-share="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a href="./" data-share="facebook" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          <button type="button" class="btn outline">Copy link</button>
+        </div>
+        <p role="status">You can also copy the address from your browser.</p>
+        <input hidden readonly aria-label="Article address">
+      </div>
+      <aside class="stack">
+        <h2>Read next</h2><a href="../static-site-search/">How to search a website with a list of links</a>
+      </aside>
+      <div class="actions"><a class="btn outline" href="../../blog/">All articles <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </article>
+  </main>
+  <!-- Footer: add approved external profile links here and on Contact -->
+  <footer>
+    <div class="wrap">
+      <div class="row"><a class="brand" href="../../"><span class="prompt" aria-hidden="true">&gt;_</span><span>MatCrypt <small>Technologies</small></span></a>
+        <nav aria-label="Footer"><a href="../../">Home</a>
+          <a href="../../about/">About</a>
+          <a href="../../skills/">Skills</a>
+          <a href="../../education/">Education</a>
+          <a href="../../experience/">Experience</a>
+          <a href="../../blog/" aria-current="true">Articles and Blogs</a>
+          <a href="../../projects/">Projects</a>
+          <a href="../../matcrypt-technologies/">MatCrypt Technologies</a>
+          <a href="../../cv/">CV</a>
+          <a href="../../contact/">Contact</a>
+          <a href="../../search/">Search</a>
+        </nav>
+      </div>
+      <small>© 2026 MatCrypt Technologies · Mohamed Niyas Mohamed Afeef</small>
+    </div>
+  </footer>
+  <a class="top icon-btn" aria-label="Back to top" href="#top" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</body>
+</html>

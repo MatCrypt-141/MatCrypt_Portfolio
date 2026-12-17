@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search | MatCrypt Technologies</title>
+  <meta name="description" content="Search the MatCrypt portfolio, projects, articles and ventures.">
+  <script src="../js/preferences.js"></script>
+  <link rel="preload" href="../assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script defer src="../js/navigation.js"></script>
+  <script defer src="../js/filters.js"></script>
+</head>
+<body id="top" class="portfolio">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Header: keep menus in sync across pages -->
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="../"><span class="prompt" aria-hidden="true">&gt;_</span><span>MatCrypt <small>Technologies</small></span></a>
+      <details class="menu">
+        <summary aria-label="Main menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></summary>
+        <nav aria-label="Compact"><a href="../">Home</a>
+          <a href="../about/">About</a>
+          <a href="../skills/">Skills</a>
+          <a href="../projects/">Projects</a>
+          <a href="../education/">Education</a>
+          <a href="../experience/">Experience</a>
+          <a href="../blog/">Articles and Blogs</a>
+          <a href="../matcrypt-technologies/">MatCrypt Technologies</a>
+          <a href="../contact/">Contact</a>
+          <a href="../cv/">CV</a>
+          <a href="../search/" aria-current="page">Search</a>
+          <button class="mode" data-mode hidden>Use full navigation</button>
+        </nav>
+      </details>
+      <nav class="wide" aria-label="Main"><a href="../">Home</a>
+        <a href="../about/">About</a>
+        <a href="../skills/">Skills</a>
+        <a href="../projects/">Projects</a>
+        <a href="../education/">Education</a>
+        <a href="../experience/">Experience</a>
+        <a href="../blog/">Articles and Blogs</a>
+        <details class="pop"><summary>MatCrypt Technologies <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="flyout"><a href="../matcrypt-technologies/">Overview</a>
+            <a href="../matcrypt-technologies/matcrypt/">MatCrypt</a>
+            <a href="../matcrypt-technologies/prints-of-duty/">Prints of Duty</a>
+          </div>
+        </details><a href="../contact/">Contact</a>
+      </nav>
+      <div class="controls">
+        <a class="icon-btn" aria-label="Search" href="../search/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg></a>
+        <details class="pop theme" hidden>
+          <summary aria-label="Choose theme"><span class="night"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span><span class="day"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></span></summary>
+          <div class="flyout">
+            <button data-choice="dark">Dark</button>
+            <button data-choice="light">Light</button>
+            <button data-choice="system">System</button>
+          </div>
+        </details>
+        <details class="pop more">
+          <summary aria-label="More options"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1"/></svg></summary>
+          <div class="flyout">
+            <a href="../cv/">CV</a><button class="mode" data-mode hidden>Use compact navigation</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="intro">
+      <div class="wrap stack">
+        <p class="eyebrow">Search</p>
+        <h1>Site directory</h1>
+        <p class="lead">Browse every page or narrow the list by topic.</p>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap">
+        <div class="tools" hidden>
+          <label><span class="sr">Search the site</span><input type="search" placeholder="Search the site…" autocomplete="off"></label>
+          <select aria-label="Filter by category"><option value="">All categories</option><option>Portfolio</option><option>Projects</option><option>Ventures</option><option>Articles</option></select>
+          <button class="btn outline" type="button">Reset</button>
+          <output aria-live="polite"></output>
+        </div>
+        <ul class="directory" data-list>
+          <li data-category="Portfolio"><a href="../">Home <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Personal introduction, featured work and command centre</li>
+          <li data-category="Portfolio"><a href="../about/">About <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Biography and interactive timeline</li>
+          <li data-category="Portfolio"><a href="../skills/">Skills <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Forensic tools, programming, networking, hardware, AI and virtualization</li>
+          <li data-category="Projects"><a href="../projects/">Projects <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>All seven projects and categories</li>
+          <li data-category="Portfolio"><a href="../education/">Education <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Current degree at ESU Kandy and completed qualifications</li>
+          <li data-category="Portfolio"><a href="../experience/">Experience <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Independent workshop and academic practice</li>
+          <li data-category="Ventures"><a href="../matcrypt-technologies/">MatCrypt Technologies <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>The parent brand and its ventures</li>
+          <li data-category="Portfolio"><a href="../contact/">Contact <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Prepare a message</li>
+          <li data-category="Articles"><a href="../blog/">Articles and Blogs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Technical articles and tutorials</li>
+          <li data-category="Portfolio"><a href="../cv/">CV <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Curriculum vitae, qualifications and skills</li>
+          <li data-category="Ventures"><a href="../matcrypt-technologies/matcrypt/">MatCrypt <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>YouTube channel and the Cryptors community</li>
+          <li data-category="Ventures"><a href="../matcrypt-technologies/prints-of-duty/">Prints of Duty <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Home-based printing, document services and computer repairs</li>
+          <li data-category="Projects"><a href="../projects/cybersecurity-lab/">Personal Cybersecurity &amp; Digital Forensics Lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>A multi-OS home lab for forensic exercises, CTF practice and cybersecurity experiments. Arch Linux · Hyprland · Virtual machines</li>
+          <li data-category="Projects"><a href="../projects/home-networking/">Home Networking &amp; Remote File Access System <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>A home network that connects everyday devices and provides remote access to coursework files. Networking · USB storage · FTPS</li>
+          <li data-category="Projects"><a href="../projects/matvault/">MatVault <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>A physical vault that checks an RFID credential, a fingerprint and a PIN before unlocking. ESP32 · RFID · Biometrics</li>
+          <li data-category="Projects"><a href="../projects/pod-management-system/">Prints of Duty Management System <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>A private tool for keeping track of print orders, payments, expenses and invoices. Java · Android · HTML</li>
+          <li data-category="Projects"><a href="../projects/android-story-game/">Android Story-Based Messaging Game <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>A conversation told through a messaging interface, with four possible endings. Android · Interactive fiction</li>
+          <li data-category="Projects"><a href="../projects/threejs-open-world-game/">Three.js Open-World Browser Game <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>A third-person browser game exploring movement, collision and interaction with a 3D environment. Three.js · Rapier3D · Vite</li>
+          <li data-category="Projects"><a href="../projects/story-driven-2d-game/">Story-Driven 2D Game <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>A narrative project built around the emotional arc of its story. 2D · Narrative design</li>
+          <li data-category="Articles"><a href="../blog/static-site-search/">How to search a website with a list of links <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Turn a directory into a searchable index while keeping every destination accessible without JavaScript.</li>
+          <li data-category="Articles"><a href="../blog/motion-preferences/">When a digital background should stop moving <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>A motion preference, a pause button and an offscreen check each solve a different problem.</li>
+          <li data-category="Articles"><a href="../blog/relative-links/">Following a relative link from a nested page <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Trace a project link through two directory levels and see why a leading slash can send visitors to the wrong place.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <!-- Footer: add approved external profile links here and on Contact -->
+  <footer>
+    <div class="wrap">
+      <div class="row"><a class="brand" href="../"><span class="prompt" aria-hidden="true">&gt;_</span><span>MatCrypt <small>Technologies</small></span></a>
+        <nav aria-label="Footer"><a href="../">Home</a>
+          <a href="../about/">About</a>
+          <a href="../skills/">Skills</a>
+          <a href="../education/">Education</a>
+          <a href="../experience/">Experience</a>
+          <a href="../blog/">Articles and Blogs</a>
+          <a href="../projects/">Projects</a>
+          <a href="../matcrypt-technologies/">MatCrypt Technologies</a>
+          <a href="../cv/">CV</a>
+          <a href="../contact/">Contact</a>
+          <a href="../search/" aria-current="page">Search</a>
+        </nav>
+      </div>
+      <small>© 2026 MatCrypt Technologies · Mohamed Niyas Mohamed Afeef</small>
+    </div>
+  </footer>
+  <a class="top icon-btn" aria-label="Back to top" href="#top" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</body>
+</html>

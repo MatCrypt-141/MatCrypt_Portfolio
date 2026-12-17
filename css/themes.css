@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+  --bg: #060908;
+  --panel: #0d1310;
+  --ink: #f5f8f6;
+  --muted: #afbcb5;
+  --edge: #2c3731;
+  --accent: #acfa43;
+  --on: #091204;
+  --tint: #77ff3b;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7faf6;
+  --panel: #fff;
+  --ink: #101c14;
+  --muted: #435348;
+  --edge: #c8d5c9;
+  --accent: #376b00;
+  --on: white;
+  --tint: #79cd24;
+}
+.ventures {
+  --bg: #050914;
+  --panel: #0d1526;
+  --muted: #b2bfd4;
+  --edge: #263959;
+  --accent: #69b1ff;
+  --tint: #2688ff;
+}
+[data-theme="light"] .ventures {
+  --bg: #f7faff;
+  --panel: white;
+  --muted: #41516b;
+  --edge: #cad6e8;
+  --accent: #1652ba;
+}
+body {
+  --wash: color-mix(in srgb, var(--tint) 8%, transparent);
+  --glass: color-mix(in srgb, var(--bg) 95%, transparent);
+}
+[data-theme="light"] .art img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: multiply }
+[data-theme="light"] .night, :root:not([data-theme="light"]) .day { display: none }
+@media print {
+  :root body { --bg: #fff; --ink: #000; --muted: #222; --accent: #111; --panel: white; --edge: #ccc }
+  .bar, .top, footer, .art, .commands, .rain, .tools, .share { display: none !important }
+  .card { break-inside: avoid }
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to search a website with a list of links | MatCrypt Technologies</title>
+  <meta name="description" content="Turn a directory into a searchable index while keeping every destination accessible without JavaScript.">
+  <script src="../../js/preferences.js"></script>
+  <link rel="preload" href="../../assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/themes.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/navigation.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages.css">
+  <script defer src="../../js/navigation.js"></script>
+  <script defer src="../../js/share.js"></script>
+</head>
+<body id="top" class="portfolio">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Header: keep menus in sync across pages -->
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="../../"><span class="prompt" aria-hidden="true">&gt;_</span><span>MatCrypt <small>Technologies</small></span></a>
+      <details class="menu">
+        <summary aria-label="Main menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></summary>
+        <nav aria-label="Compact"><a href="../../">Home</a>
+          <a href="../../about/">About</a>
+          <a href="../../skills/">Skills</a>
+          <a href="../../projects/">Projects</a>
+          <a href="../../education/">Education</a>
+          <a href="../../experience/">Experience</a>
+          <a href="../../blog/" aria-current="true">Articles and Blogs</a>
+          <a href="../../matcrypt-technologies/">MatCrypt Technologies</a>
+          <a href="../../contact/">Contact</a>
+          <a href="../../cv/">CV</a>
+          <a href="../../search/">Search</a>
+          <button class="mode" data-mode hidden>Use full navigation</button>
+        </nav>
+      </details>
+      <nav class="wide" aria-label="Main"><a href="../../">Home</a>
+        <a href="../../about/">About</a>
+        <a href="../../skills/">Skills</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../education/">Education</a>
+        <a href="../../experience/">Experience</a>
+        <a href="../../blog/" aria-current="true">Articles and Blogs</a>
+        <details class="pop"><summary>MatCrypt Technologies <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="flyout"><a href="../../matcrypt-technologies/">Overview</a>
+            <a href="../../matcrypt-technologies/matcrypt/">MatCrypt</a>
+            <a href="../../matcrypt-technologies/prints-of-duty/">Prints of Duty</a>
+          </div>
+        </details><a href="../../contact/">Contact</a>
+      </nav>
+      <div class="controls">
+        <a class="icon-btn" aria-label="Search" href="../../search/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg></a>
+        <details class="pop theme" hidden>
+          <summary aria-label="Choose theme"><span class="night"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span><span class="day"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></span></summary>
+          <div class="flyout">
+            <button data-choice="dark">Dark</button>
+            <button data-choice="light">Light</button>
+            <button data-choice="system">System</button>
+          </div>
+        </details>
+        <details class="pop more">
+          <summary aria-label="More options"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1"/></svg></summary>
+          <div class="flyout">
+            <a href="../../cv/">CV</a><button class="mode" data-mode hidden>Use compact navigation</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="wrap article stack">
+      <header class="stack">
+        <p class="eyebrow">Development</p>
+        <h1>How to search a website with a list of links</h1>
+        <p class="lead">Turn a directory into a searchable index while keeping every destination accessible without JavaScript.</p>
+        <p class="meta">By MatCrypt Technologies · 3 min read<br>Published <time datetime="2026-12-17">17 December 2026</time> · Updated <time datetime="2026-12-17">17 December 2026</time></p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span>
+        </div>
+      </header>
+      <!-- Article body -->
+      <p>Imagine remembering a project about a lock but forgetting its name. Searching for “MatVault” won’t help until you remember the word. A directory can solve that problem if its summaries use the same language as the people looking for the project.</p>
+      <h2>Start with a useful result</h2>
+      <p>Open the <a href="../../search/">site directory</a> and try <strong>fingerprint</strong>. The result works because the project summary describes a physical action. A title alone would miss it.</p>
+      <p>Each result has three parts. Its link tells the browser where to go, the summary explains why someone would go there, and a category groups similar results.</p>
+      <pre tabindex="0"><code>&lt;li data-category="Projects"&gt;
+      &lt;a href="../projects/matvault/"&gt;MatVault&lt;/a&gt;
+      A vault with a fingerprint check.
+&lt;/li&gt;</code></pre>
+      <p>Follow the link with scripts turned off. The destination still opens. You can also use the browser’s Find command to look for words in the list.</p>
+      <h2>Choose how several words combine</h2>
+      <p>Try two terms in the directory. A visitor who enters “vault fingerprint” probably wants an entry containing both. Lowercase the query, split it at whitespace, and check each word independently. This lets someone reverse the order without changing the result.</p>
+      <pre tabindex="0"><code>const words = query.trim().toLowerCase().split(/\s+/);
+      const text = item.textContent.toLowerCase();
+      item.hidden = !words.every(word =&gt; text.includes(word));</code></pre>
+      <p>The code reads existing text. The input only controls visibility. It never becomes HTML, and the link keeps its original destination.</p>
+      <h2>Keep the search understandable</h2>
+      <p>Category selection adds a second condition. An entry must pass both the word check and the category check. If a search looks broken, clear the category and see whether the result returns.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Search examples">
+        <table>
+          <thead>
+            <tr><th scope="col">Query</th><th scope="col">Category</th><th scope="col">Expected match</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>fingerprint</td><td>Projects</td><td>MatVault</td>
+            </tr>
+            <tr><td>fingerprint</td><td>Articles</td><td>No entries</td>
+            </tr>
+            <tr><td>workshop</td><td>Ventures</td><td>Prints of Duty</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Know what the list can miss</h2>
+      <p>This directory searches its summaries and labels. A word buried halfway down a project page won’t appear automatically. When adding a page, choose two or three terms that distinguish it from the rest. Then try finding it without typing the title.</p>
+      <!-- End article body -->
+      <div class="share stack">
+        <h2>Share this article</h2>
+        <div class="actions" hidden><a href="./" data-share="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="./" data-share="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a href="./" data-share="facebook" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          <button type="button" class="btn outline">Copy link</button>
+        </div>
+        <p role="status">You can also copy the address from your browser.</p>
+        <input hidden readonly aria-label="Article address">
+      </div>
+      <aside class="stack">
+        <h2>Read next</h2><a href="../motion-preferences/">When a digital background should stop moving</a>
+      </aside>
+      <div class="actions"><a class="btn outline" href="../../blog/">All articles <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </article>
+  </main>
+  <!-- Footer: add approved external profile links here and on Contact -->
+  <footer>
+    <div class="wrap">
+      <div class="row"><a class="brand" href="../../"><span class="prompt" aria-hidden="true">&gt;_</span><span>MatCrypt <small>Technologies</small></span></a>
+        <nav aria-label="Footer"><a href="../../">Home</a>
+          <a href="../../about/">About</a>
+          <a href="../../skills/">Skills</a>
+          <a href="../../education/">Education</a>
+          <a href="../../experience/">Experience</a>
+          <a href="../../blog/" aria-current="true">Articles and Blogs</a>
+          <a href="../../projects/">Projects</a>
+          <a href="../../matcrypt-technologies/">MatCrypt Technologies</a>
+          <a href="../../cv/">CV</a>
+          <a href="../../contact/">Contact</a>
+          <a href="../../search/">Search</a>
+        </nav>
+      </div>
+      <small>© 2026 MatCrypt Technologies · Mohamed Niyas Mohamed Afeef</small>
+    </div>
+  </footer>
+  <a class="top icon-btn" aria-label="Back to top" href="#top" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</body>
+</html>

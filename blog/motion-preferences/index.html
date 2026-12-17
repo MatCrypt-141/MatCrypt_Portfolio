@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When a digital background should stop moving | MatCrypt Technologies</title>
+  <meta name="description" content="A motion preference, a pause button and an offscreen check each solve a different problem.">
+  <script src="../../js/preferences.js"></script>
+  <link rel="preload" href="../../assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/themes.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/navigation.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages.css">
+  <script defer src="../../js/navigation.js"></script>
+  <script defer src="../../js/share.js"></script>
+</head>
+<body id="top" class="portfolio">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Header: keep menus in sync across pages -->
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="../../"><span class="prompt" aria-hidden="true">&gt;_</span><span>MatCrypt <small>Technologies</small></span></a>
+      <details class="menu">
+        <summary aria-label="Main menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></summary>
+        <nav aria-label="Compact"><a href="../../">Home</a>
+          <a href="../../about/">About</a>
+          <a href="../../skills/">Skills</a>
+          <a href="../../projects/">Projects</a>
+          <a href="../../education/">Education</a>
+          <a href="../../experience/">Experience</a>
+          <a href="../../blog/" aria-current="true">Articles and Blogs</a>
+          <a href="../../matcrypt-technologies/">MatCrypt Technologies</a>
+          <a href="../../contact/">Contact</a>
+          <a href="../../cv/">CV</a>
+          <a href="../../search/">Search</a>
+          <button class="mode" data-mode hidden>Use full navigation</button>
+        </nav>
+      </details>
+      <nav class="wide" aria-label="Main"><a href="../../">Home</a>
+        <a href="../../about/">About</a>
+        <a href="../../skills/">Skills</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../education/">Education</a>
+        <a href="../../experience/">Experience</a>
+        <a href="../../blog/" aria-current="true">Articles and Blogs</a>
+        <details class="pop"><summary>MatCrypt Technologies <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="flyout"><a href="../../matcrypt-technologies/">Overview</a>
+            <a href="../../matcrypt-technologies/matcrypt/">MatCrypt</a>
+            <a href="../../matcrypt-technologies/prints-of-duty/">Prints of Duty</a>
+          </div>
+        </details><a href="../../contact/">Contact</a>
+      </nav>
+      <div class="controls">
+        <a class="icon-btn" aria-label="Search" href="../../search/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg></a>
+        <details class="pop theme" hidden>
+          <summary aria-label="Choose theme"><span class="night"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span><span class="day"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></span></summary>
+          <div class="flyout">
+            <button data-choice="dark">Dark</button>
+            <button data-choice="light">Light</button>
+            <button data-choice="system">System</button>
+          </div>
+        </details>
+        <details class="pop more">
+          <summary aria-label="More options"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1"/></svg></summary>
+          <div class="flyout">
+            <a href="../../cv/">CV</a><button class="mode" data-mode hidden>Use compact navigation</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="wrap article stack">
+      <header class="stack">
+        <p class="eyebrow">Accessibility</p>
+        <h1>When a digital background should stop moving</h1>
+        <p class="lead">A motion preference, a pause button and an offscreen check each solve a different problem.</p>
+        <p class="meta">By MatCrypt Technologies · 2 min read<br>Published <time datetime="2026-12-17">17 December 2026</time> · Updated <time datetime="2026-12-17">17 December 2026</time></p>
+        <div class="tags"><span class="tag">CSS</span><span class="tag">Canvas</span>
+        </div>
+      </header>
+      <!-- Article body -->
+      <p>The first question to ask about falling code is what the page loses when the code stops. On the <a href="../../">homepage</a>, the name, introduction and links carry the meaning. That leaves the background free to stop whenever motion becomes distracting or unnecessary.</p>
+      <h2>One preference, two places to check</h2>
+      <p>A CSS animation can respond directly to the visitor’s motion preference. Here’s a small rule for a blinking cursor.</p>
+      <pre tabindex="0"><code>@media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; }
+      }</code></pre>
+      <p>A canvas is different. A script paints the letters, so switching off CSS animations alone leaves the drawing loop running. JavaScript can read the same preference and listen for changes while the tab is open.</p>
+      <pre tabindex="0"><code>const reduced = matchMedia(
+      '(prefers-reduced-motion: reduce)'
+      );
+      reduced.addEventListener('change', syncMotion);</code></pre>
+      <h2>Give the reader control</h2>
+      <p>Someone may enjoy a short intro and still want a quiet page when reading. The pause button beside the illustration stops the falling letters and leaves the complete professional title in place. The button’s accessible name changes to describe what the next press will do.</p>
+      <h2>Remember why drawing stopped</h2>
+      <p>Scrolling down to the projects puts the animation out of view. Switching tabs hides the document. Each event can stop the drawing timer. The interesting part is deciding when to restart.</p>
+      <blockquote>
+        <p>Returning to a tab should never undo a deliberate press of the pause button.</p>
+      </blockquote>
+      <p>Use a single decision for every change. The background can run only when it’s visible, the document is active, the reader hasn’t paused it and reduced motion is off. Clear any old timer before scheduling another one.</p>
+      <h2>Try it</h2>
+      <p>Pause the homepage, scroll down and come back. Switch tabs and return. The illustration should remain still. Resume the animation, then enable reduced motion in your device settings. The title should stay readable throughout.</p>
+      <!-- End article body -->
+      <div class="share stack">
+        <h2>Share this article</h2>
+        <div class="actions" hidden><a href="./" data-share="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="./" data-share="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a href="./" data-share="facebook" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          <button type="button" class="btn outline">Copy link</button>
+        </div>
+        <p role="status">You can also copy the address from your browser.</p>
+        <input hidden readonly aria-label="Article address">
+      </div>
+      <aside class="stack">
+        <h2>Read next</h2><a href="../relative-links/">Following a relative link from a nested page</a>
+      </aside>
+      <div class="actions"><a class="btn outline" href="../../blog/">All articles <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </article>
+  </main>
+  <!-- Footer: add approved external profile links here and on Contact -->
+  <footer>
+    <div class="wrap">
+      <div class="row"><a class="brand" href="../../"><span class="prompt" aria-hidden="true">&gt;_</span><span>MatCrypt <small>Technologies</small></span></a>
+        <nav aria-label="Footer"><a href="../../">Home</a>
+          <a href="../../about/">About</a>
+          <a href="../../skills/">Skills</a>
+          <a href="../../education/">Education</a>
+          <a href="../../experience/">Experience</a>
+          <a href="../../blog/" aria-current="true">Articles and Blogs</a>
+          <a href="../../projects/">Projects</a>
+          <a href="../../matcrypt-technologies/">MatCrypt Technologies</a>
+          <a href="../../cv/">CV</a>
+          <a href="../../contact/">Contact</a>
+          <a href="../../search/">Search</a>
+        </nav>
+      </div>
+      <small>© 2026 MatCrypt Technologies · Mohamed Niyas Mohamed Afeef</small>
+    </div>
+  </footer>
+  <a class="top icon-btn" aria-label="Back to top" href="#top" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</body>
+</html>

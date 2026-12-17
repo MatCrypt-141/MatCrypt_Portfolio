@@ -1,0 +1,25 @@
+.wrap { width: min(89%, 1320px); margin-inline: auto }
+.row, .actions, .tools, .tags { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap }
+.row { justify-content: space-between; gap: 1.25rem }
+.grid, .split { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr) }
+.grid > *, .split > * { min-width: 0 }
+section.block, .intro, .article { padding-block: clamp(3.2rem, 6vw, 6rem) }
+.block, footer { border-top: 1px solid var(--edge) }
+.block .row:first-child, .block > .wrap > h2:first-child { margin-bottom: 2rem }
+.intro { background: radial-gradient(ellipse at 80% 0%, var(--wash), transparent 65%) }
+.intro h1 { max-width: 24ch }
+.lead, .article .lead { font-size: clamp(1.08rem, 1.45vw, 1.32rem); max-width: 63ch }
+.intro .actions, .section-end { margin-top: 2rem }
+footer { padding: 3.5rem 0 2rem; background: var(--panel) }
+footer nav { display: flex; flex-wrap: wrap; gap: .65rem 1.35rem; font-size: .95rem }
+footer nav a { color: var(--muted); text-decoration: none }
+footer small { display: block; margin-top: 2rem; color: var(--muted); font-size: .83rem }
+@media (min-width: 43rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 6% }
+  .split > div:first-child { align-self: start }
+}
+@media (min-width: 63rem) {
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+}

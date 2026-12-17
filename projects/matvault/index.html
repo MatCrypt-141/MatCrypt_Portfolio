@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MatVault | MatCrypt Technologies</title>
+  <meta name="description" content="A physical vault that checks an RFID credential, a fingerprint and a PIN before unlocking.">
+  <script src="../../js/preferences.js"></script>
+  <link rel="preload" href="../../assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/themes.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/navigation.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages.css">
+  <script defer src="../../js/navigation.js"></script>
+  <script defer src="../../js/gallery.js"></script>
+</head>
+<body id="top" class="portfolio">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Header: keep menus in sync across pages -->
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="../../"><span class="prompt" aria-hidden="true">&gt;_</span><span>MatCrypt <small>Technologies</small></span></a>
+      <details class="menu">
+        <summary aria-label="Main menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></summary>
+        <nav aria-label="Compact"><a href="../../">Home</a>
+          <a href="../../about/">About</a>
+          <a href="../../skills/">Skills</a>
+          <a href="../../projects/" aria-current="true">Projects</a>
+          <a href="../../education/">Education</a>
+          <a href="../../experience/">Experience</a>
+          <a href="../../blog/">Articles and Blogs</a>
+          <a href="../../matcrypt-technologies/">MatCrypt Technologies</a>
+          <a href="../../contact/">Contact</a>
+          <a href="../../cv/">CV</a>
+          <a href="../../search/">Search</a>
+          <button class="mode" data-mode hidden>Use full navigation</button>
+        </nav>
+      </details>
+      <nav class="wide" aria-label="Main"><a href="../../">Home</a>
+        <a href="../../about/">About</a>
+        <a href="../../skills/">Skills</a>
+        <a href="../../projects/" aria-current="true">Projects</a>
+        <a href="../../education/">Education</a>
+        <a href="../../experience/">Experience</a>
+        <a href="../../blog/">Articles and Blogs</a>
+        <details class="pop"><summary>MatCrypt Technologies <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="flyout"><a href="../../matcrypt-technologies/">Overview</a>
+            <a href="../../matcrypt-technologies/matcrypt/">MatCrypt</a>
+            <a href="../../matcrypt-technologies/prints-of-duty/">Prints of Duty</a>
+          </div>
+        </details><a href="../../contact/">Contact</a>
+      </nav>
+      <div class="controls">
+        <a class="icon-btn" aria-label="Search" href="../../search/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg></a>
+        <details class="pop theme" hidden>
+          <summary aria-label="Choose theme"><span class="night"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span><span class="day"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></span></summary>
+          <div class="flyout">
+            <button data-choice="dark">Dark</button>
+            <button data-choice="light">Light</button>
+            <button data-choice="system">System</button>
+          </div>
+        </details>
+        <details class="pop more">
+          <summary aria-label="More options"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1"/></svg></summary>
+          <div class="flyout">
+            <a href="../../cv/">CV</a><button class="mode" data-mode hidden>Use compact navigation</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="intro">
+      <div class="wrap stack">
+        <p class="eyebrow">Project 03 / Hardware</p>
+        <h1>MatVault</h1>
+        <p class="lead">A physical vault that checks an RFID credential, a fingerprint and a PIN before unlocking.</p>
+        <div class="tags"><span class="tag">Completed</span><span class="tag">ESP32</span><span class="tag">RFID</span><span class="tag">Biometrics</span>
+        </div>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap detail">
+        <div class="split">
+          <h2>A working physical vault</h2>
+          <div class="stack">
+            <p>MatVault checks three different credentials before it moves the lock. An RFID credential represents something the user has, a fingerprint identifies a physical characteristic, and a PIN is something the user knows. All three are required.</p>
+          </div>
+        </div>
+        <div class="split">
+          <h2>MatCore &amp; MatShell</h2>
+          <div class="stack">
+            <p>MatCore is the controller. It uses an ESP32 to coordinate the RFID reader, fingerprint sensor and rotary encoder for PIN entry. A 16×2 LCD provides feedback. The hardware also includes an ultrasonic sensor.</p>
+            <p>MatShell is the physical body and mechanical system. Once the checks succeed, the servo moves the lock. Closing the vault causes it to relock automatically, so reopening it requires successful authentication again.</p>
+          </div>
+        </div>
+        <div class="split">
+          <h2>Unlock and relock cycle</h2>
+          <div class="stack">
+            <p>The diagram shows the logical sequence. The three input checks are grouped together because all are required.</p>
+            <figure class="stack">
+              <ol class="flow">
+                <li><b>01 · Input</b>RFID + fingerprint + PIN</li>
+                <li><b>02 · MatCore</b>ESP32 checks all three</li>
+                <li><b>03 · MatShell</b>Servo unlocks the mechanism</li>
+                <li><b>04 · Closure</b>Automatic relock</li>
+              </ol><figcaption>Each new unlock requires the full set of credentials.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="split">
+          <h2>Project status</h2>
+          <div class="stack">
+            <p>The physical vault works and the project is complete. I plan to continue refining it.</p>
+          </div>
+        </div>
+        <!-- Project media: insert gallery and approved demonstration here -->
+        <!-- Verified links: add only supplied destinations -->
+        <div class="actions section-end"><a class="btn outline" href="../../projects/">All projects <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a class="btn " href="../../projects/pod-management-system/">Next project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer: add approved external profile links here and on Contact -->
+  <footer>
+    <div class="wrap">
+      <div class="row"><a class="brand" href="../../"><span class="prompt" aria-hidden="true">&gt;_</span><span>MatCrypt <small>Technologies</small></span></a>
+        <nav aria-label="Footer"><a href="../../">Home</a>
+          <a href="../../about/">About</a>
+          <a href="../../skills/">Skills</a>
+          <a href="../../education/">Education</a>
+          <a href="../../experience/">Experience</a>
+          <a href="../../blog/">Articles and Blogs</a>
+          <a href="../../projects/" aria-current="true">Projects</a>
+          <a href="../../matcrypt-technologies/">MatCrypt Technologies</a>
+          <a href="../../cv/">CV</a>
+          <a href="../../contact/">Contact</a>
+          <a href="../../search/">Search</a>
+        </nav>
+      </div>
+      <small>© 2026 MatCrypt Technologies · Mohamed Niyas Mohamed Afeef</small>
+    </div>
+  </footer>
+  <a class="top icon-btn" aria-label="Back to top" href="#top" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</body>
+</html>

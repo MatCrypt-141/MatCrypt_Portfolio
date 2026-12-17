@@ -1,0 +1,72 @@
+.hero { position: relative; isolation: isolate; overflow: clip; margin-top: -4.65rem; padding: 7.5rem 0 3rem; background: radial-gradient(ellipse at 77% 44%, var(--wash), transparent 49%) }
+.hero::before, .rain { content: ""; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1 }
+.hero::before {
+  background: linear-gradient(90deg, var(--edge) 1px, transparent 1px), linear-gradient(var(--edge) 1px, transparent 1px);
+  background-size: 66px 66px; opacity: .26; mask-image: radial-gradient(ellipse at 80% 42%, black, transparent 82%);
+}
+.rain { opacity: .38; mask-image: linear-gradient(to right, #0003, #0003 38%, black 80%) }
+.copy { position: relative; z-index: 1 }
+.identity { display: flex; flex-wrap: wrap; gap: .35em; align-items: center; color: var(--ink); font: 600 clamp(.78rem, 1.23vw, 1.15rem) var(--display) }
+.identity span { color: var(--accent); font: bold 1.15em var(--mono); margin-right: .15em }
+.identity span:first-child { letter-spacing: -.13em; margin-right: .55em }
+.copy h1 { margin: 1.35rem 0; font-size: clamp(1.7rem, 8.1vw, 4.4rem); line-height: 1.045; text-wrap: initial; letter-spacing: -.062em }
+.bio { max-width: 56ch; font-size: clamp(1rem, 1.23vw, 1.16rem); line-height: 1.68 }
+.copy .actions { margin-top: 1.9rem }
+.art { position: relative; aspect-ratio: 1.15; max-width: 35rem; margin: 2rem auto 1rem; width: 100% }
+.art img { position: absolute; width: 115%; max-width: none; left: -5%; top: -8%; mix-blend-mode: screen; mask-image: linear-gradient(black 65%, transparent 91%) }
+.terminal { position: absolute; bottom: 4%; width: 100%; text-align: center; color: var(--ink); font: clamp(.72rem, 1.05vw, 1rem)/1.5 var(--mono); text-shadow: 0 1px 3px var(--bg); min-height: 1.5em }
+.cursor { display: inline-block; background: var(--accent); width: .55em; height: 1.1em; vertical-align: -.16em; margin-left: .3rem; animation: blink 1.2s steps(2) infinite }
+@keyframes blink { 50% { opacity: 0 } }
+.motion { position: absolute; right: -.5rem; top: 0; color: var(--muted); font-size: .85rem }
+.motion:not(.paused) svg:last-child, .motion.paused svg:first-child { display: none }
+.hero:has(.paused, .motion[hidden]) .cursor { animation: none }
+.commands {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; position: relative;
+  background: var(--glass); border: 1px solid var(--edge); border-radius: .85rem;
+  padding: 1rem clamp(1rem, 1.8vw, 1.75rem); font: .94rem/1.4 var(--mono);
+}
+.commands form, .commands nav, #allCommands, .commands button { display: flex; align-items: center; gap: .7rem }
+.commands form { flex: 1 1 19rem; min-width: 0 }
+.commands button { flex-shrink: 0; white-space: nowrap }
+.art img { mask-image: linear-gradient(transparent,black 8% 65%,transparent 91%), linear-gradient(90deg,transparent,black 12% 91%,transparent); mask-composite: intersect }
+.commands label { font-size: 1.35rem; color: var(--accent) }
+.commands input { border: 0; padding: .5rem 0; background: transparent }
+.commands nav, #allCommands { flex-wrap: wrap }
+.commands a, .commands button { color: var(--muted); padding: .42rem .65rem; border-radius: .4rem; text-decoration: none; font-size: .87rem; background: var(--panel); border: 1px solid var(--edge) }
+.commands a:hover, .commands button:hover { color: var(--accent); border-color: currentColor }
+#feedback:empty { display: none }
+#feedback, #allCommands { width: 100% }
+@media (min-width: 53rem) {
+  .hero { padding-block: clamp(7.5rem, 10.6vw, 10.5rem) clamp(3rem, 5vw, 5rem) }
+  .stage { display: grid; grid-template-columns: 55% 45%; align-items: center; margin-bottom: clamp(3rem, 5.2vw, 5rem) }
+  .art { margin: 0; max-width: none; aspect-ratio: 1 / 1.02 }
+  .art img { width: 126%; left: -9%; top: -10% }
+  .copy h1 { font-size: clamp(2.45rem, 4.56vw, 4.25rem) }
+  .bio { width: 90% }
+  .terminal { bottom: 0 }
+}
+@media (min-width: 72rem) {
+  .hero { margin-top: -5.55rem }
+  .commands nav { border-left: 1px solid var(--edge); padding-left: 2rem }
+}
+@media (max-width: 32rem) {
+  .commands nav { gap: .45rem }
+  .commands a, .commands button { font-size: .78rem }
+  .copy .btn { padding-inline: .9rem; font-size: .91rem }
+  .identity { font-size: 3.25vw }
+  .commands form button { font-size: 0; gap: 0 }
+  .commands form button svg { font-size: 1rem }
+  .terminal { min-height: 3em; bottom: -3% }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home .bar .brand > span:last-child { animation: reveal .32s .24s both }
+  .home .bar .brand::after {
+    content: ""; height: 2px; position: absolute; inset: auto 0 -.4rem; background: var(--accent);
+    animation: boot .52s steps(8) both, fade .22s .52s forwards;
+  }
+  .home .bar .brand { position: relative }
+  @keyframes fade { to { opacity: 0 } }
+  .home .bar .brand .prompt { animation: boot .24s steps(3) }
+  @keyframes reveal { from { opacity: .3; transform: translateY(-4px) } }
+  @keyframes boot { from { clip-path: inset(0 100% 0 0) } }
+}
